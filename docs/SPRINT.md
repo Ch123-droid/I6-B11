@@ -18,7 +18,8 @@ Le tableau du sprint remplace Planner. Il se crée une fois, au début du projet
 - Chaque tâche est une **issue** du dépôt, créée avec le modèle « Tâche de sprint » (onglet *Issues* → *New issue*).
 - Dans le tableau : **+ Add item** → `#` → choisir l'issue.
 - Une tâche = **un responsable** (*Assignees*) et une taille raisonnable (au plus 1 à 2 jours de travail).
-- Étiquettes utiles : `jalon-1`, `jalon-2`, `jalon-3`, `evaluation`, `securite`, `rapport`.
+- Jalon : champ **Milestone** (`J1 · Cadrage validé`, `J2 · MVP démontré`, `J3 · Freeze Code`, `Dépôt final et soutenance`).
+- Étiquettes : `infrastructure`, `évaluation`, `rapport`, `gestion`, `sécurité`, `bloqué`, `bug` (définies dans `.github/labels.yml`).
 
 ## 3. Le rythme d'une semaine
 

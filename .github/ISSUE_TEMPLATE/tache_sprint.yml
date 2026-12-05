@@ -1,7 +1,6 @@
 name: Tâche de sprint
 description: Une tâche du tableau du sprint (1 à 2 jours de travail au plus)
 title: "[Tâche] "
-labels: ["tache"]
 body:
   - type: textarea
     id: objectif
@@ -25,10 +24,11 @@ body:
       description: Exigence (F1, N2…), critère d'acceptation (A1…) ou jalon.
       placeholder: "F1, A2, jalon-1"
   - type: dropdown
-    id: jalon
+    id: domaine
     attributes:
-      label: Jalon
-      options: ["jalon-1", "jalon-2", "jalon-3", "hors jalon"]
+      label: Domaine
+      description: "Après création : ajouter l'étiquette correspondante, le Milestone (J1, J2, J3) et un responsable."
+      options: ["infrastructure", "évaluation", "rapport", "gestion", "sécurité"]
     validations:
       required: true
   - type: input

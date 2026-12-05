@@ -1,7 +1,7 @@
 name: Point de blocage
 description: Un problème qui empêche d'avancer et qu'il faut signaler en séance
 title: "[Blocage] "
-labels: ["blocage"]
+labels: ["bloqué"]
 body:
   - type: textarea
     id: probleme
