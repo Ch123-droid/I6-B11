@@ -6,6 +6,23 @@ Versions alignées sur les jalons du cahier des charges :
 
 ## [Non publié]
 
+## [0.2.0] - 2026-12-05
+
+Jalon 2 (MVP) : graphe alimenté et liste de priorités, agents et évaluation.
+
+### Ajouté
+- Inventaire fictif de 50 actifs et 30 logiciels, CPE vérifiés dans NVD (F2, #10).
+- Collecte NVD, EPSS, ATT&CK (via CWE → CAPEC) et KEV, copie locale, limite de débit, date de gel (F1, #9).
+- Graphe Neo4j 5.26 : modèle, contraintes, chargement idempotent ; services Neo4j et Ollama dans docker-compose (F3, #11).
+- Score de priorité gravité × EPSS × criticité, documenté dans `docs/score_priorite.md` (F6, #12).
+- Agent de corrélation : question → Cypher en lecture seule, avec correction après erreur (F4, #13).
+- Agent de rédaction : bulletin dont chaque recommandation cite ses sources ; chaîne LangGraph (F5, #14).
+- Évaluation : A1 contre KEV (métriques robustes aux ex æquo), A2 sur 30 questions, A3 vérification automatique
+  des sources, démonstration A4 `ajouter-cve` ; journal `eval/runs_log.csv` (#15).
+- 58 tests dont intégration Neo4j en CI ; dépendances figées y compris indirectes.
+- Documentation : modèle du graphe, score, protocole, note de cadrage complétée (équipe, risques OWASP LLM).
+
+
 ## [0.1.0] - 2026-12-05
 
 ### Ajouté
