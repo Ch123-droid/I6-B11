@@ -1,6 +1,11 @@
 # CLAUDE.md · I6-B11
 
-Projet encadré S9 EMSI 2026/2027 (binôme). Système à base de LLM, évalué selon `eval/protocole.md`.
+Projet encadré S9 EMSI 2026/2027 (binôme), sujet I6 : prioriser les CVE d'un parc fictif de ≥ 50 actifs
+avec un graphe Neo4j et des agents (collecte NVD/EPSS/ATT&CK, corrélation Cypher, rédaction d'un bulletin sourcé),
+comparé au tri par CVSS seul. KEV = vérité terrain d'évaluation, **jamais** signal de priorisation.
+Spécification de référence : `docs/cahier_des_charges.md` (exigences F1–F6, N1–N6, critères A1–A4). Ne pas dépasser son périmètre.
+
+Jalons : J2 MVP 7–12 déc. 2026 · J3 gel fonctionnel 21–26 déc. · dépôt 3 janv. 2027 · soutenance 4–7 janv.
 Langue du dépôt : **français** (docs, issues, messages de commit).
 
 ## Commandes
@@ -20,7 +25,9 @@ Langue du dépôt : **français** (docs, issues, messages de commit).
 - Données publiques ou fictives uniquement.
 - Versions figées (`==`) dans `requirements*.txt` ; graine fixée via `RANDOM_SEED`.
 - Une branche + une PR par tâche, `main` protégée ; commits au format Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
-- Toute action à effet réel est simulée ou validée par un humain ; attaques uniquement dans le labo Docker local.
+- Hors périmètre : scan actif de réseau, application automatique de correctifs, inventaire réel.
+- Toute action à effet réel est simulée ou validée par un humain (N6). Coût nul : modèle local ou API gratuite (N4).
+- API NVD : télécharger une fois, travailler sur la copie locale `data/raw/`.
 - Chaque mesure → ligne dans `eval/runs_log.csv`.
 - Version : `src/i6_b11/__init__.py` + `CHANGELOG.md`, puis tag `vX.Y.Z` (le workflow crée la release).
 

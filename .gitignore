@@ -38,3 +38,6 @@ eval/runs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Fichiers de travail locaux
+tmp/

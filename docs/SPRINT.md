@@ -6,7 +6,7 @@ Le tableau du sprint remplace Planner. Il se crée une fois, au début du projet
 ## 1. Créer le tableau (une seule fois, par le chef de projet)
 
 1. Sur GitHub : votre photo de profil → **Your projects** → **New project** → modèle **Board**.
-2. Nom : `Sprint – [Code]-B[nn]` (exemple : `Sprint – C1-B11`).
+2. Nom : `Sprint – [Code]-B[nn]` (pour ce dépôt : `Sprint – I6-B11`).
 3. Colonnes (champ *Status*) : **Backlog**, **À faire (sprint)**, **En cours**, **Fait**.
 4. Ajouter un champ **Sprint** de type *Iteration*, durée 1 semaine.
 5. **Settings → Manage access** :

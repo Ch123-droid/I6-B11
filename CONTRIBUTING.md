@@ -19,6 +19,8 @@ cp .env.example .env
 5. CI verte + relecture de l'autre membre → fusion par **squash**.
 
 ## Publier une version (à chaque jalon)
+Correspondance : `v0.2.0` = J2 (MVP), `v0.3.0` = J3 (gel fonctionnel), `v1.0.0` = dépôt final du 3 janv. 2027.
+
 1. Mettre à jour `__version__` dans `src/i6_b11/__init__.py` et déplacer la section *Non publié* du `CHANGELOG.md` sous le nouveau numéro, via une PR.
-2. Après fusion : `git tag -a v0.2.0 -m "Jalon 1" && git push origin v0.2.0`.
+2. Après fusion : `git tag -a v0.2.0 -m "J2 · MVP" && git push origin v0.2.0`.
 3. Le workflow **Release** crée la release GitHub avec les notes du changelog.

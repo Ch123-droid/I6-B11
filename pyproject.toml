@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "i6-b11"
 dynamic = ["version"]
-description = "Projet encadré S9 EMSI 2026/2027 · I6-B11"
+description = "Priorisation des CVE d'un parc fictif : graphe Neo4j et agents NVD, EPSS, ATT&CK (EMSI S9 · I6-B11)"
 readme = "README.md"
 requires-python = ">=3.11"
 
