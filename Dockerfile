@@ -1,7 +1,22 @@
-# Image minimale à adapter. Figer la version de Python utilisée.
-FROM python:3.11-slim
+# syntax=docker/dockerfile:1
+FROM python:3.11.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/app/src
+
 WORKDIR /app
+
+# Couche de dépendances séparée : reconstruite seulement si requirements.txt change.
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD ["python", "src/main.py"]
+RUN pip install -r requirements.txt
+
+COPY src/ ./src/
+
+# Utilisateur non root
+RUN useradd --create-home --uid 1000 app && chown -R app:app /app
+USER app
+
+CMD ["python", "-m", "i6_b11"]
