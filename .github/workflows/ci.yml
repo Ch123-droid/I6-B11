@@ -31,7 +31,7 @@ jobs:
       NEO4J_TEST_PASSWORD: ci-mot-de-passe-test # base jetable de la CI, pas un secret
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
