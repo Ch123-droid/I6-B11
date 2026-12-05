@@ -41,3 +41,6 @@ Thumbs.db
 
 # Fichiers de travail locaux
 tmp/
+
+# Sorties générées (bulletins de travail)
+sorties/
