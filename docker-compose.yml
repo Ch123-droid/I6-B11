@@ -1,27 +1,62 @@
-# Tout le système démarre avec : docker compose up --build
+# Tout le système démarre avec : docker compose up --build   (N1)
+# Évaluation : docker compose run --rm app evaluer
 services:
-  app:
-    build: .
-    env_file: .env
+  neo4j:
+    image: neo4j:5.26.34-community # version figée (LTS)
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Définir NEO4J_PASSWORD dans .env}
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512M
+    ports:
+      - "127.0.0.1:7474:7474" # navigateur Neo4j, accessible en local uniquement
+      - "127.0.0.1:7687:7687"
     volumes:
-      - ./data:/app/data
-      - ./eval:/app/eval
-    depends_on:
-      ollama:
-        condition: service_healthy
+      - neo4j:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
 
-  # Modèle local. Supprimer ce service (et depends_on) si vous utilisez une API.
   ollama:
-    image: ollama/ollama:0.40.21 # version figée (règle 4)
+    image: ollama/ollama:0.40.21 # version figée
     volumes:
       - ollama:/root/.ollama
     ports:
-      - "127.0.0.1:11434:11434" # exposé uniquement en local (règle 8)
+      - "127.0.0.1:11434:11434"
     healthcheck:
       test: ["CMD", "ollama", "list"]
       interval: 10s
       timeout: 5s
       retries: 10
 
+  # Télécharge le modèle une seule fois (conservé dans le volume ollama).
+  ollama-modele:
+    image: ollama/ollama:0.40.21
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-qwen2.5:3b-instruct-q4_K_M}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      NEO4J_URI: bolt://neo4j:7687
+      OLLAMA_BASE_URL: http://ollama:11434
+      GIT_COMMIT: ${GIT_COMMIT:-inconnu}
+    volumes:
+      - ./data:/app/data
+      - ./eval:/app/eval
+      - ./sorties:/app/sorties
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      ollama-modele:
+        condition: service_completed_successfully
+
 volumes:
+  neo4j:
   ollama:

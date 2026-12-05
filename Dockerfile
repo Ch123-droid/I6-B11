@@ -16,7 +16,9 @@ RUN pip install -r requirements.txt
 COPY src/ ./src/
 
 # Utilisateur non root
-RUN useradd --create-home --uid 1000 app && chown -R app:app /app
+RUN useradd --create-home --uid 1000 app && mkdir -p /app/sorties && chown -R app:app /app
 USER app
 
-CMD ["python", "-m", "i6_b11"]
+ENTRYPOINT ["python", "-m", "i6_b11"]
+# Par défaut : chaîne complète (la collecte réutilise la copie locale data/raw/ si elle existe).
+CMD ["pipeline"]
