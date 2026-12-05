@@ -1,0 +1,38 @@
+name: Tâche de sprint
+description: Une tâche du tableau du sprint (1 à 2 jours de travail au plus)
+title: "[Tâche] "
+body:
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      description: Ce que la tâche doit produire, en une ou deux phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: fait
+    attributes:
+      label: Critère de « Fait »
+      description: Comment vérifier que c'est terminé (test qui passe, mesure obtenue, fichier rédigé…).
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: input
+    id: exigence
+    attributes:
+      label: Lien avec le cahier des charges
+      description: Exigence (F1, N2…), critère d'acceptation (A1…) ou jalon.
+      placeholder: "F1, A2, jalon-1"
+  - type: dropdown
+    id: domaine
+    attributes:
+      label: Domaine
+      description: "Après création : ajouter l'étiquette correspondante, le Milestone (J1, J2, J3) et un responsable."
+      options: ["infrastructure", "évaluation", "rapport", "gestion", "sécurité"]
+    validations:
+      required: true
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      placeholder: "sprint 2 (16–21 nov.)"

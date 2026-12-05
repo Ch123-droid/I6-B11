@@ -1,0 +1,10 @@
+# Étiquettes du dépôt (synchronisées par le workflow labels.yml).
+# Le jalon se met dans le champ « Milestone » (J1, J2, J3, dépôt final), pas en étiquette.
+- { name: gestion, color: "1d76db", description: "Chef de projet : planning, fiche d'avancement" }
+- { name: infrastructure, color: "5319e7", description: "Environnement, Docker, modèle, laboratoire" }
+- { name: évaluation, color: "0e8a16", description: "Protocole, jeu de test, métriques, baseline" }
+- { name: rapport, color: "c2e0c6", description: "Rapport et documentation" }
+- { name: sécurité, color: "b60205", description: "Secrets, OWASP LLM, laboratoire isolé" }
+- { name: bloqué, color: "d93f0b", description: "Tâche bloquée : à signaler en séance" }
+- { name: bug, color: "d73a4a", description: "Comportement inattendu" }
+- { name: dépendances, color: "0366d6", description: "Mises à jour de dépendances (Dependabot)" }

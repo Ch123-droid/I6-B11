@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    labels: ["dépendances"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    labels: ["dépendances"]
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: monthly }
+    labels: ["dépendances"]

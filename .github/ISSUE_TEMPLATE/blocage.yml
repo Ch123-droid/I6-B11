@@ -1,0 +1,30 @@
+name: Point de blocage
+description: Un problème qui empêche d'avancer et qu'il faut signaler en séance
+title: "[Blocage] "
+labels: ["bloqué"]
+body:
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Ce qui bloque
+      description: Description précise, message d'erreur, capture. Ne collez jamais de secret.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: essais
+    attributes:
+      label: Ce qui a déjà été essayé
+      value: "- "
+    validations:
+      required: true
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Ce qu'il faudrait pour débloquer
+      description: Une décision, une ressource, une aide technique…
+  - type: input
+    id: issue
+    attributes:
+      label: Tâche bloquée
+      placeholder: "#12"

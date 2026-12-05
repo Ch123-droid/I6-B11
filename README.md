@@ -16,8 +16,8 @@ Secteur choisi (C1 et C2 uniquement) : non applicable (sujet I6)
 
 ## Organisation du travail
 
-- Tableau du sprint : voir [`SPRINT.md`](SPRINT.md) (GitHub Projects, un sprint par semaine).
-- Règles du dépôt : voir [`REGLES_DU_DEPOT.md`](REGLES_DU_DEPOT.md).
+- Tableau du sprint : voir [`docs/SPRINT.md`](docs/SPRINT.md) (GitHub Projects, un sprint par semaine).
+- Règles du dépôt : voir [`docs/REGLES_DU_DEPOT.md`](docs/REGLES_DU_DEPOT.md).
 - Tâches et blocages : onglet *Issues*, modèles « Tâche de sprint » et « Point de blocage ».
 
 ## Objectif

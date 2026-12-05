@@ -1,15 +1,23 @@
 # Secrets
 .env
+.env.*
+!.env.example
 *.pem
 *.key
 
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
 .venv/
 venv/
 .ipynb_checkpoints/
 .pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Données et modèles volumineux (documenter l'origine dans data/README.md)
 data/raw/
@@ -22,8 +30,17 @@ models/
 # Sorties brutes d'évaluation (garder eval/runs_log.csv)
 eval/runs/
 
+# Claude Code : réglages personnels (le settings.json d'équipe est commité)
+.claude/settings.local.json
+
 # Système et éditeurs
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Fichiers de travail locaux
+tmp/
+
+# Sorties générées (bulletins de travail)
+sorties/
