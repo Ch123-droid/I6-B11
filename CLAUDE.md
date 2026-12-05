@@ -1,6 +1,6 @@
 # CLAUDE.md · I6-B11
 
-Projet encadré S9 EMSI 2026/2027, binôme Salma Bakaroum (chef de projet, rapport) et Chaimae Errachdi (évaluation, infrastructure).
+Projet encadré S9 EMSI 2026/2027, binôme Salma Bakaroum (`salmarypro` : chef de projet, infrastructure) et Chaimae Errachdi (`Ch123-droid` : évaluation, rapport).
 Sujet I6 : prioriser les CVE d'un parc fictif de 50 actifs avec un graphe Neo4j et des agents (collecte NVD/EPSS/ATT&CK,
 corrélation Cypher, rédaction d'un bulletin sourcé), comparé au tri par CVSS seul.
 KEV = vérité terrain d'évaluation, **jamais** signal de priorisation (seul `evaluation/` importe `collecte/kev.py`).

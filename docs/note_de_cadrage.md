@@ -48,12 +48,10 @@ Résumé de [`eval/protocole.md`](../eval/protocole.md) :
 - **A4** : une CVE publiée après la date de gel est ajoutée et apparaît dans le bulletin avec sa justification.
 
 ## 5. Rôles
-| Membre | Rôle(s) |
-|---|---|
-| Salma Bakaroum | Chef de projet |
-| Chaimae Errachdi | Responsable évaluation |
-| Chaimae Errachdi | Responsable infrastructure |
-| Salma Bakaroum | Responsable rapport |
+| Membre | GitHub | Rôle(s) |
+|---|---|---|
+| BAKAROUM Salma | `salmarypro` | Chef de projet ; responsable infrastructure (Neo4j, Docker, collecte, agents) |
+| ERRACHDI Chaimae | `Ch123-droid` | Responsable évaluation (score, comparaison au CVSS, vérité terrain KEV) ; responsable rapport |
 
 ## 6. Planning jusqu'au jalon 2
 | Séance | Semaine | Attendu (cahier des charges) | Issues |

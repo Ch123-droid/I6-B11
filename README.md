@@ -9,10 +9,10 @@ Cahier des charges : [`docs/cahier_des_charges.md`](docs/cahier_des_charges.md)
 
 ## Équipe et rôles
 
-| Membre | Rôle(s) |
-|---|---|
-| Salma Bakaroum | Chef de projet, responsable rapport |
-| Chaimae Errachdi | Responsable évaluation, responsable infrastructure |
+| Membre | GitHub | Rôle(s) |
+|---|---|---|
+| BAKAROUM Salma | [@salmarypro](https://github.com/salmarypro) | Chef de projet ; responsable infrastructure (Neo4j, Docker, collecte, agents) |
+| ERRACHDI Chaimae | [@Ch123-droid](https://github.com/Ch123-droid) | Responsable évaluation (score, comparaison au CVSS, vérité terrain KEV) ; responsable rapport |
 
 ## Organisation du travail
 
