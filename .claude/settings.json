@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./data/raw/**)",
+      "Read(./data/large/**)",
+      "Read(./models/**)",
+      "Read(./eval/runs/**)"
+    ]
+  }
+}
