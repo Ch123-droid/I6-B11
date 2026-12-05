@@ -1,0 +1,32 @@
+name: Release
+
+# Publier une version :  git tag -a v0.2.0 -m "Jalon 2" && git push origin v0.2.0
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vérifier que la version du tag correspond au code
+        run: |
+          code_version=$(grep -oP '__version__ = "\K[^"]+' src/i6_b11/__init__.py)
+          [ "v${code_version}" = "${GITHUB_REF_NAME}" ] || { echo "::error::tag ${GITHUB_REF_NAME} ≠ __version__ ${code_version}"; exit 1; }
+      - name: Extraire les notes du CHANGELOG
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $0 ~ "^## \\[" v "\\]" {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Voir CHANGELOG.md" > notes.md
+      - name: Créer la release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
