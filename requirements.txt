@@ -1,1 +1,3 @@
-# Versions figées (exemple : langgraph==0.x.y). Mettre à jour avec : pip freeze > requirements.txt
+# Dépendances d'exécution, versions figées (règle 4).
+# Ajouter ici chaque bibliothèque utilisée, avec ==version exacte.
+# Exemple : langgraph==0.x.y
